@@ -1,0 +1,33 @@
+name: Repository governance
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply changes (otherwise dry run)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: repository-governance
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.ORG_GOVERNANCE_TOKEN }}
+      ORG: ${{ vars.GOVERNANCE_TARGET_ORG }}
+      APPLY: ${{ (github.event_name == 'schedule' && vars.GOVERNANCE_AUTO_APPLY == 'true') || (github.event_name == 'workflow_dispatch' && inputs.apply) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconcile
+        run: |
+          if [[ -z "$ORG" ]]; then echo 'Configura GOVERNANCE_TARGET_ORG' >&2; exit 1; fi
+          mode=--dry-run
+          if [[ "$APPLY" == true ]]; then mode=--apply; fi
+          bash scripts/sync-branches.sh "$ORG" "$mode"
+          bash scripts/sync-rulesets.sh "$ORG" "$mode"

@@ -1,0 +1,7 @@
+{
+  "default_branch": "main",
+  "branches": ["main", "green", "development", "fix", "patch"],
+  "exclude": ["repository-governance", "template-*"],
+  "change_existing_default": false,
+  "rulesets_enabled": false
+}
