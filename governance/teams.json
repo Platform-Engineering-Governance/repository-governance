@@ -1,0 +1,16 @@
+{
+  "teams": [
+    { "name": "arquitectura", "permission": "push" },
+    { "name": "admins", "permission": "push" },
+    { "name": "outside-collaborators", "permission": "push" },
+    { "name": "team-collections-backend", "permission": "push" },
+    { "name": "team-control", "permission": "push" },
+    { "name": "team-leaders", "permission": "push" },
+    { "name": "team-manage", "permission": "push" },
+    { "name": "team-payments-backend", "permission": "push" },
+    { "name": "team-payouts", "permission": "push" },
+    { "name": "team-shops", "permission": "push" },
+    { "name": "team-subscription-backend", "permission": "push" },
+    { "name": "team-terminal", "permission": "push" }
+  ]
+}

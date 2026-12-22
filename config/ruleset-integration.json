@@ -1,0 +1,22 @@
+{
+  "name": "Governance - integration",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "repository_name": { "include": ["~ALL"], "exclude": ["repository-governance", "template-*"] },
+    "ref_name": { "include": ["refs/heads/green", "refs/heads/fix", "refs/heads/patch"], "exclude": [] }
+  },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "pull_request", "parameters": {
+      "required_approving_review_count": 1,
+      "dismiss_stale_reviews_on_push": true,
+      "require_code_owner_review": false,
+      "require_last_push_approval": false,
+      "required_review_thread_resolution": true,
+      "allowed_merge_methods": ["merge", "squash"]
+    } }
+  ]
+}
